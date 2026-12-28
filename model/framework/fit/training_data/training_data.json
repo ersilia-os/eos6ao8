@@ -1,0 +1,42 @@
+{
+  "eos_id": "eos6ao8",
+  "slug": "molgrad-ppb",
+  "task": "Annotation",
+  "subtask": "Activity prediction",
+  "ml_task": "regression",
+  "status": "extracted",
+  "caveat": "Only 3,707 rows of an August 2020 version of this table (4,634 rows) trained the model, about 80% of this file. The file is the authors' later release: it differs in about 100 values and 336 molecules are listed twice.",
+  "licence_note": "Licence values are those of the October 2026 record. The file is now taken from the authors' data deposit at ETH Zurich (doi 10.3929/ethz-b-000501185), which is labelled CC BY-NC-ND 4.0. It pools values published by six studies (Zhu 2013, Ingle 2016, a ChemMedChem 2018 supplement, Votano 2006, Watanabe 2018, Kratochwil 2002), each under its publisher's terms.",
+  "label_origin": "measured",
+  "negatives": "none",
+  "training_subset": "superset",
+  "n_trained": 3707,
+  "data_match": "close",
+  "endpoints": [
+    {
+      "name": "fraction_bound",
+      "status": "extracted",
+      "file": "data/fraction_bound.csv",
+      "n_rows": 4626,
+      "label_type": "continuous",
+      "label_rule": "percent of compound bound to plasma proteins, 0 to 100",
+      "n_excluded": 0,
+      "n_dropped": 0,
+      "n_unparseable_smiles": 0,
+      "source": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/aa9b9735-2355-4cb9-9597-4d00c85c2a17/content",
+      "source_key": "data/ppb/data_ppb.pt in data.tar.gz",
+      "dataset_url": "https://doi.org/10.3929/ethz-b-000501185",
+      "data_license": "CC-BY-NC-4.0 AND NOASSERTION",
+      "data_license_source": "acs.figshare.com supplement licence fields, CC BY-NC 4.0",
+      "data_license_basis": "deposit-metadata",
+      "confidence": "high",
+      "evidence": "The shipped checkpoint is byte-identical to models/ppb_noHs.pt in the authors' models.tar.gz (same ETH deposit), time stamp 11 August 2020. https://github.com/josejimenezluna/molgrad/blob/f0991168c69d2010b663d191cb237306a10f2b70/molexplain/train.py of then trains on train_test_split(test_size=0.2, random_state=1337). Shipped weights on the authors' 4,634-row arrays (preds.npy, labels from diff_exp.npy): RMSE 13.2 on that training split, 17.1 on the test rows; the gap of 3.9 exceeds the largest of 2,999 other seeds (2.7). Paper (doi 10.1021/acs.jcim.0c01344) for the method.",
+      "note": "The authors publish InChI strings; the file has the RDKit 2024.03.6 SMILES of each one, in the same order. Test rows, not used for training: numbering data rows from 0, rows 0 to 4593 that fall in the second array of sklearn train_test_split(np.arange(4634), test_size=0.2, random_state=1337), 919 rows; 111 of them have the same molecule in a training row. Rows 4594 to 4625 (Kratochwil names) cannot be assigned. The training table had 40 rows there, with 32 in training, and 86 of the other 3,675 training rows had a slightly different value, because Kratochwil values were averaged differently. 709 rows (Votano 2006 names) hold the non-standard InChI returned by the NCI name resolver, so they were not averaged with the same molecule from other sources. The paper counts 4,119 drugs, which matches neither table."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README, manifest.csv and coverage.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-28"
+  }
+}
